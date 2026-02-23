@@ -1,0 +1,53 @@
+version: 0.5.0
+kind: app
+app:
+  name: Qa Agent
+  description: 创建一个客服问答助手
+  mode: advanced-chat
+  icon: 🤖
+  icon_background: '#2563EB'
+workflow:
+  graph:
+    nodes:
+    - id: start
+      data:
+        type: start
+        title: 开始
+        variables: []
+    - id: llm
+      data:
+        type: llm
+        title: AI 响应
+        model:
+          name: gpt-4
+          provider: openai
+          mode: chat
+          temperature: 0.7
+          top_p: 1.0
+          max_tokens: 2048
+        prompt_template:
+        - role: system
+          text: 你是一个专业的问答助手，擅长根据提供的信息准确回答用户问题。
+        - role: user
+          text: '请根据以下信息回答用户的问题：
+
+
+            {{#context#}}
+
+
+            用户问题：{{#sys.query#}}
+
+
+            请提供准确、详细的回答。'
+        context:
+          enabled: false
+    - id: answer
+      data:
+        type: answer
+        title: 回答
+        answer: '{{#llm.text#}}'
+    edges:
+    - source: start
+      target: llm
+    - source: llm
+      target: answer

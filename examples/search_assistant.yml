@@ -1,0 +1,46 @@
+version: 1.0.0
+kind: chatbot
+app:
+  name: AI Agent
+  description: 创建一个能够搜索最新信息的助手，可以联网查询实时数据
+  mode: chat
+conversation:
+  name: AI Agent
+  description: 创建一个能够搜索最新信息的助手，可以联网查询实时数据
+  icon: 🤖
+  model:
+    provider: openai
+    name: gpt-4
+    mode: chat
+    temperature: 0.7
+    top_p: 1.0
+    presence_penalty: 0.0
+    frequency_penalty: 0.0
+    max_tokens: 2048
+  prompt_template: '请处理用户的请求：
+
+
+    请求内容：{{#sys.query#}}
+
+
+    {{#context#}}
+
+
+    请提供合适的响应。'
+  system_prompt: 你是一个有用的 AI 助手，擅长帮助用户完成各种任务。
+  variables:
+  - variable: sys.query
+    label: 用户输入
+    type: string
+    required: true
+    description: ''
+  knowledge_base_ids: []
+  tools:
+  - provider_type: builtin
+    provider_id: builtin
+    tool_name: web_search
+  opening_statement: 您好！我是 AI 助手，有什么可以帮您的吗？
+  suggested_questions:
+  - 你能帮我做什么？
+  - 如何使用这个功能？
+  - 有什么使用建议吗？

@@ -1,0 +1,44 @@
+version: 1.0.0
+kind: chatbot
+app:
+  name: Qa Agent
+  description: 创建一个客服问答助手，能够基于知识库回答用户问题
+  mode: chat
+conversation:
+  name: Qa Agent
+  description: 创建一个客服问答助手，能够基于知识库回答用户问题
+  icon: 🤖
+  model:
+    provider: openai
+    name: gpt-4
+    mode: chat
+    temperature: 0.7
+    top_p: 1.0
+    presence_penalty: 0.0
+    frequency_penalty: 0.0
+    max_tokens: 2048
+  prompt_template: '请根据以下信息回答用户的问题：
+
+
+    {{#context#}}
+
+
+    用户问题：{{#sys.query#}}
+
+
+    请提供准确、详细的回答。'
+  system_prompt: 你是一个专业的问答助手，擅长根据提供的信息准确回答用户问题。
+  variables:
+  - variable: sys.query
+    label: 用户输入
+    type: string
+    required: true
+    description: ''
+  knowledge_base_ids:
+  - kb_placeholder
+  tools: []
+  opening_statement: 您好！我是问答助手，有什么我可以帮您的吗？
+  suggested_questions:
+  - 你能解释一下什么是人工智能吗？
+  - 如何学习 Python 编程？
+  - 什么是机器学习？

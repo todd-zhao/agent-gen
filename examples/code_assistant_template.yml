@@ -1,0 +1,47 @@
+version: 0.5.0
+kind: app
+app:
+  name: 代码助手
+  description: 帮助开发者编写代码
+  icon: 💻
+  mode: advanced-chat
+  icon_background: '#2563EB'
+workflow:
+  graph:
+    nodes:
+    - id: start
+      data:
+        type: start
+        title: 开始
+        variables: []
+    - id: llm
+      data:
+        type: llm
+        title: AI 响应
+        model:
+          name: claude-3-sonnet
+          provider: anthropic
+          mode: chat
+          temperature: 0.7
+          top_p: 1.0
+          max_tokens: 2048
+        prompt_template:
+        - role: system
+          text: 你是一个专业的程序员，擅长编写清晰、高效、可维护的代码。你会提供代码示例和详细解释。
+        - role: user
+          text: '编程需求：{{#sys.query#}}
+
+
+            请生成完整、可运行的代码，并附带必要的注释说明。'
+        context:
+          enabled: false
+    - id: answer
+      data:
+        type: answer
+        title: 回答
+        answer: '{{#llm.text#}}'
+    edges:
+    - source: start
+      target: llm
+    - source: llm
+      target: answer
