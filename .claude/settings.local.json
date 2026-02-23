@@ -6,7 +6,8 @@
       "Bash(/c/Program Files/Python312/python generate_dsl.py:*)",
       "Bash(CHERRYIN_API_KEY=test_key_123 /c/Program Files/Python312/python generate_dsl.py:*)",
       "Bash(\"D:/coding/AgentGen/agentgen/tools/python-3.12.0rc3-embed-amd64/python.exe\" generate_dsl.py:*)",
-      "Bash(CHERRYIN_API_KEY=w74LveTOJjda01rtQYoPe6P5Avggsgel5H3vjSONSuNSaIOx \"D:/coding/AgentGen/agentgen/tools/python-3.12.0rc3-embed-amd64/python.exe\" generate_dsl.py:*)"
+      "Bash(CHERRYIN_API_KEY=w74LveTOJjda01rtQYoPe6P5Avggsgel5H3vjSONSuNSaIOx \"D:/coding/AgentGen/agentgen/tools/python-3.12.0rc3-embed-amd64/python.exe\" generate_dsl.py:*)",
+      "Bash(\"C:/Users/赵涛/.claude/skills/agentgen/tools/python-3.12.0rc3-embed-amd64/python.exe\" \"C:/Users/赵涛/.claude/skills/agentgen/scripts/generate_dsl.py\":*)"
     ]
   }
 }
